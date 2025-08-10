@@ -1,0 +1,573 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>¡Felicidades Dulce Carrillo — 500K!</title>
+<meta name="description" content="Pantalla celebratoria con flores en 3D, confeti y animaciones para Dulce Carrillo.">
+<style>
+  /* Reset y layout */
+  :root{
+    --bg-top: #fff0f6;
+    --bg-mid: #ffe0ee;
+    --bg-bot: #ffd1e6;
+    --accent-1: #ff6b9a;
+    --accent-2: #ffb3d0;
+    --text-dark: #3a1320;
+  }
+  html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Roboto, Arial;}
+  body{
+    background: linear-gradient(180deg,var(--bg-top),var(--bg-mid),var(--bg-bot));
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* escena principal con perspectiva */
+  .stage{
+    position:relative;
+    width: min(1100px, 95vw);
+    height: min(720px, 90vh);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow: 0 40px 80px rgba(19,10,20,0.28), inset 0 1px 0 rgba(255,255,255,0.5);
+    transform-style: preserve-3d;
+    perspective: 1200px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+    border:1px solid rgba(255,255,255,0.35);
+  }
+
+  /* capas de profundidad (fondo, medio, frente) */
+  .layer{
+    position:absolute;
+    inset:0;
+    transform-style: preserve-3d;
+    pointer-events:none;
+  }
+
+  /* ligeros overlays para profundidad */
+  .layer.bg { z-index:1; filter: blur(0.6px) saturate(1.05); }
+  .layer.mid { z-index:3; }
+  .layer.front{ z-index:7; }
+
+  /* contenedor de flores por capa */
+  .flower-wrap{
+    position:absolute;
+    width:200%;
+    height:200%;
+    left:-50%;
+    top:-50%;
+    transform-origin:center;
+  }
+
+  /* cada flor (SVG inline as background-image) */
+  .flower{
+    position:absolute;
+    width:var(--size,72px);
+    height:var(--size,72px);
+    background-repeat:no-repeat;
+    background-size:contain;
+    will-change: transform, opacity;
+    opacity:0.95;
+    filter: drop-shadow(0 8px 18px rgba(20,6,20,0.18));
+  }
+
+  /* animaciones sutíles: flotar con distintos delays */
+  .flower.float-slow { animation: floatA 9s ease-in-out infinite; }
+  .flower.float-med  { animation: floatB 7s ease-in-out infinite; }
+  .flower.float-fast { animation: floatC 5.6s ease-in-out infinite; }
+
+  @keyframes floatA {
+    0%{ transform: translateY(0) rotate(0); }
+    50%{ transform: translateY(-26px) rotate(12deg); }
+    100%{ transform: translateY(0) rotate(0); }
+  }
+  @keyframes floatB {
+    0%{ transform: translateY(0) rotate(0); }
+    50%{ transform: translateY(-16px) rotate(-8deg); }
+    100%{ transform: translateY(0) rotate(0); }
+  }
+  @keyframes floatC {
+    0%{ transform: translateY(0) rotate(0); }
+    50%{ transform: translateY(-10px) rotate(18deg); }
+    100%{ transform: translateY(0) rotate(0); }
+  }
+
+  /* regalos 3D estilizados */
+  .gift{
+    position:absolute;
+    width:84px;height:84px;
+    border-radius:10px;
+    transform-style:preserve-3d;
+    background: linear-gradient(180deg,#ffd9ec,#ffbcd7);
+    box-shadow: 0 18px 40px rgba(20,6,20,0.25);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,255,255,0.5);
+    will-change:transform,opacity;
+  }
+  .gift .ribbon{
+    position:absolute; width:28px; height:84px; left:50%; transform:translateX(-50%);
+    background: linear-gradient(180deg,#ff6b9a,#ff9ab7);
+    border-radius:4px;
+  }
+  .gift .bow{
+    position:absolute; top:8px; width:36px; height:20px; border-radius:12px;
+    background: linear-gradient(180deg,#ff8ab2,#ff5b87);
+    transform:translateY(-10px);
+  }
+  .gift.animate { animation: giftFloat 5.8s ease-in-out infinite; }
+  @keyframes giftFloat {
+    0%{ transform: translateY(0) rotateX(0) rotateY(0); }
+    50%{ transform: translateY(-20px) rotateX(6deg) rotateY(12deg); }
+    100%{ transform: translateY(0) rotateX(0) rotateY(0); }
+  }
+
+  /* texto central con brillo */
+  .center {
+    position:absolute;
+    left:50%; top:50%;
+    transform: translate3d(-50%,-50%,40px);
+    text-align:center;
+    z-index:20;
+    pointer-events:none;
+  }
+  .title {
+    font-weight:800;
+    color:var(--text-dark);
+    font-size: clamp(28px, 5.2vw, 56px);
+    letter-spacing:-1px;
+    margin:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    transform-style:preserve-3d;
+  }
+  .title .glow {
+    padding: 10px 18px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0.06));
+    border-radius:12px;
+    box-shadow: 0 12px 30px rgba(255,77,109,0.12), 0 2px 6px rgba(0,0,0,0.06);
+    backdrop-filter: blur(6px);
+    transform: translateZ(20px);
+  }
+  .subtitle {
+    margin-top:8px;
+    color:#3b0b1a;
+    font-weight:700;
+    font-size: clamp(16px, 2.2vw, 22px);
+    opacity:0.95;
+    transform: translateZ(18px);
+  }
+
+  /* overlay de partículas brillantes (para CSS fallback) */
+  .sparkles {
+    position:absolute; inset:0; z-index:18; pointer-events:none;
+  }
+
+  /* controles (opcionales) */
+  .controls{
+    position:absolute; right:18px; bottom:18px; z-index:30; display:flex; gap:10px;
+  }
+  .btn {
+    background: rgba(255,255,255,0.85);
+    border-radius:10px;
+    padding:8px 12px;
+    cursor:pointer; font-weight:700; border:0;
+    box-shadow: 0 6px 18px rgba(10,6,10,0.12);
+  }
+
+  /* responsivo */
+  @media (max-width:720px){
+    .stage{ height:86vh; border-radius:14px; }
+    .flower{ --size:54px; }
+    .gift{ width:64px;height:64px; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage" role="img" aria-label="Pantalla de celebración con flores y confeti">
+    <!-- Canvas para confetti y partículas (mejor rendimiento) -->
+    <canvas id="confettiCanvas" style="position:absolute; inset:0; width:100%; height:100%; z-index:15; pointer-events:none;"></canvas>
+
+    <!-- Capas de flores (fondo/medio/frente) -->
+    <div class="layer bg" id="layer-bg" aria-hidden="true">
+      <div class="flower-wrap" id="wrap-bg"></div>
+    </div>
+
+    <div class="layer mid" id="layer-mid" aria-hidden="true">
+      <div class="flower-wrap" id="wrap-mid"></div>
+    </div>
+
+    <div class="layer front" id="layer-front" aria-hidden="true">
+      <div class="flower-wrap" id="wrap-front"></div>
+    </div>
+
+    <!-- Regalos flotantes -->
+    <div id="giftsContainer" aria-hidden="true"></div>
+
+    <!-- Texto central -->
+    <div class="center" id="center">
+      <div class="title">
+        <div class="glow" aria-hidden="true">🌸</div>
+        <h1 style="margin:0;">¡Felicidades Dulce Carrillo!</h1>
+        <div class="glow" aria-hidden="true">🎉</div>
+      </div>
+      <div class="subtitle" aria-live="polite">Has alcanzado <strong>500,000</strong> seguidores en Instagram — ¡increíble!</div>
+    </div>
+
+    <!-- Sparkles overlay para mejorar efecto luz -->
+    <svg class="sparkles" id="sparkles" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+
+    <!-- Controles opcionales -->
+    <div class="controls" aria-hidden="true">
+      <button class="btn" id="btnMore">Más flores</button>
+      <button class="btn" id="btnLess">Menos flores</button>
+      <button class="btn" id="btnToggleConfetti">Pausa Confeti</button>
+    </div>
+  </div>
+
+<script>
+/* ========= RECURSOS INLINE (SVG data URIs) ========= */
+
+/* Flor base (pequeña, colorizable via SVG fill if needed) */
+const flowerSVG = encodeURIComponent(`
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%"><stop offset="0%" stop-color="#fff6fb"/><stop offset="100%" stop-color="#ffd1e6"/></radialGradient>
+  </defs>
+  <g transform="translate(0,0)">
+    <circle cx="60" cy="60" r="12" fill="#fff4f8"/>
+    <g fill="#ff9fc1" stroke="rgba(0,0,0,0.03)">
+      <ellipse cx="60" cy="12" rx="18" ry="28"/>
+      <ellipse cx="108" cy="60" rx="18" ry="28" transform="rotate(90 108 60)"/>
+      <ellipse cx="60" cy="108" rx="18" ry="28" transform="rotate(180 60 108)"/>
+      <ellipse cx="12" cy="60" rx="18" ry="28" transform="rotate(270 12 60)"/>
+      <ellipse cx="34" cy="26" rx="14" ry="20" transform="rotate(320 34 26)"/>
+      <ellipse cx="86" cy="26" rx="14" ry="20" transform="rotate(40 86 26)"/>
+      <ellipse cx="86" cy="94" rx="14" ry="20" transform="rotate(140 86 94)"/>
+      <ellipse cx="34" cy="94" rx="14" ry="20" transform="rotate(220 34 94)"/>
+    </g>
+  </g>
+</svg>`);
+
+/* Gift simplified SVG (data URI) */
+const giftSVG = encodeURIComponent(`
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="28" width="100" height="72" rx="14" fill="#ffd9ec" stroke="#ffc4dd"/>
+  <rect x="53" y="10" width="14" height="100" fill="#ff87a9" rx="3"/>
+  <g>
+    <ellipse cx="33" cy="34" rx="14" ry="10" transform="rotate(-25 33 34)" fill="#ff6b9a"/>
+    <ellipse cx="87" cy="34" rx="14" ry="10" transform="rotate(25 87 34)" fill="#ff6b9a"/>
+  </g>
+</svg>`);
+
+/* Util: crear estilo background-image para una flor con tamaño */
+function makeFlowerStyle(size = 72){
+  return `url("data:image/svg+xml;utf8,${flowerSVG}")`;
+}
+
+/* ========= CREACIÓN DE FLORES EN CAPAS ========= */
+
+const wrapBg = document.getElementById('wrap-bg');
+const wrapMid = document.getElementById('wrap-mid');
+const wrapFront = document.getElementById('wrap-front');
+
+let flowerCounts = { bg: 18, mid: 24, front: 28 }; // editable
+
+function placeFlowers() {
+  // limpiar
+  [wrapBg, wrapMid, wrapFront].forEach(w => w.innerHTML = '');
+  // helper
+  function addToWrap(wrap, count, sizeMin, sizeMax, floatClass, spreadFactor){
+    for (let i=0;i<count;i++){
+      const el = document.createElement('div');
+      el.className = `flower ${floatClass}`;
+      const size = Math.round(sizeMin + Math.random() * (sizeMax - sizeMin));
+      el.style.setProperty('--size', size + 'px');
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.left = (Math.random()*100*spreadFactor - (50*spreadFactor/2)) + '%';
+      el.style.top = (Math.random()*100*spreadFactor - (50*spreadFactor/2)) + '%';
+      el.style.backgroundImage = makeFlowerStyle();
+      el.style.backgroundSize = 'contain';
+      el.style.opacity = (0.75 + Math.random()*0.35).toFixed(2);
+      // random animation delay and duration variance
+      if(Math.random()>0.5) el.classList.add('float-slow');
+      else if(Math.random()>0.5) el.classList.add('float-med');
+      else el.classList.add('float-fast');
+      el.style.animationDelay = (Math.random()*5) + 's';
+      wrap.appendChild(el);
+    }
+  }
+
+  // bg: muy sutil y más grande spread
+  addToWrap(wrapBg, flowerCounts.bg, 48, 110, 'float-slow', 1.6);
+  // mid: medium
+  addToWrap(wrapMid, flowerCounts.mid, 36, 90, 'float-med', 1.2);
+  // front: smaller, more visible
+  addToWrap(wrapFront, flowerCounts.front, 28, 72, 'float-fast', 1.0);
+}
+
+/* ========= REGALOS FLOTALES ========= */
+const giftsContainer = document.getElementById('giftsContainer');
+function placeGifts(n = 7) {
+  giftsContainer.innerHTML = '';
+  for (let i=0;i<n;i++){
+    const g = document.createElement('div');
+    g.className = 'gift animate';
+    // random position in stage
+    const left = 8 + Math.random()*84; // %
+    const top  = 10 + Math.random()*70; // %
+    g.style.left = left + '%';
+    g.style.top  = top  + '%';
+    g.style.transform = `translate3d(-50%,-50%,${10 + Math.random()*40}px)`; // depth
+    // inner ribbon/bow
+    const ribbon = document.createElement('div'); ribbon.className='ribbon';
+    const bow = document.createElement('div'); bow.className='bow';
+    g.appendChild(ribbon); g.appendChild(bow);
+    // slight scale variance
+    const s = 0.85 + Math.random()*0.5;
+    g.style.width = Math.round(84*s)+'px';
+    g.style.height = Math.round(84*s)+'px';
+    giftsContainer.appendChild(g);
+  }
+}
+
+/* ========= CANVAS: CONFETTI Y PARTÍCULAS ========= */
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d', { alpha: true });
+let W = 0, H = 0;
+function resizeCanvas(){
+  const rect = canvas.getBoundingClientRect();
+  // take CSS size into account
+  W = Math.round(rect.width);
+  H = Math.round(rect.height);
+  // set backing store for hi-dpi
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', resizeCanvas);
+
+/* Partícula base */
+class Particle {
+  constructor(x,y, vx, vy, size, color, life, type='confetti'){
+    this.x = x; this.y = y; this.vx = vx; this.vy = vy;
+    this.size = size; this.color = color; this.life = life; this.age = 0; this.type = type;
+    this.rot = Math.random()*Math.PI*2;
+    this.vr = (Math.random()-0.5)*0.12;
+  }
+  update(dt){
+    this.age += dt;
+    if(this.age > this.life) return false;
+    // gravity and air
+    if(this.type === 'confetti'){
+      this.vy += 30 * dt; // gravity
+      // horizontal drift
+      this.vx += Math.sin(this.age*2 + this.x)*5*dt;
+      this.x += this.vx * dt;
+      this.y += this.vy * dt;
+      this.rot += this.vr;
+    } else { // sparkle
+      this.x += this.vx * dt;
+      this.y += this.vy * dt;
+    }
+    return true;
+  }
+  draw(ctx){
+    if(this.type === 'confetti'){
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rot);
+      ctx.fillStyle = this.color;
+      ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size*0.6);
+      ctx.restore();
+    } else {
+      ctx.beginPath();
+      ctx.fillStyle = this.color;
+      ctx.globalAlpha = 1 - (this.age/this.life);
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+
+let particles = [];
+let lastTime = performance.now();
+let confettiEnabled = true;
+
+function spawnConfettiBurst(xRange = [0,W], amount = 40){
+  for(let i=0;i<amount;i++){
+    const x = xRange[0] + Math.random()*(xRange[1]-xRange[0]);
+    const y = -20;
+    const vx = (Math.random()-0.5)*140;
+    const vy =  -80 - Math.random()*120;
+    const sz = 6 + Math.random()*10;
+    const hue = Math.floor(Math.random()*360);
+    const color = `hsl(${hue} ${70 + Math.random()*30}% ${50 + Math.random()*10}%)`;
+    particles.push(new Particle(x,y,vx,vy,sz,color, 3 + Math.random()*2, 'confetti'));
+  }
+}
+
+function spawnSparklesAroundCenter(amount = 18){
+  const stageRect = document.getElementById('stage').getBoundingClientRect();
+  const cx = stageRect.left + stageRect.width/2 - document.body.getBoundingClientRect().left;
+  const cy = stageRect.top  + stageRect.height*0.45 - document.body.getBoundingClientRect().top;
+  for(let i=0;i<amount;i++){
+    const angle = Math.random()*Math.PI*2;
+    const speed = 20 + Math.random()*90;
+    const vx = Math.cos(angle)*speed;
+    const vy = Math.sin(angle)*speed;
+    const sz = 1 + Math.random()*3;
+    particles.push(new Particle(cx + (Math.random()*40-20), cy + (Math.random()*40-20), vx, vy, sz, 'rgba(255,255,255,0.95)', 1.1 + Math.random()*0.8, 'spark'));
+  }
+}
+
+/* main loop */
+function loop(now){
+  const dt = Math.min(0.032, (now - lastTime)/1000 );
+  lastTime = now;
+  // spawn continuous confetti from top if enabled
+  if(confettiEnabled){
+    // small continuous spawn per frame
+    if(Math.random() < 0.95) spawnConfettiBurst([Math.random()*W, Math.random()*W], 1 + Math.floor(Math.random()*2));
+  }
+  // update
+  particles = particles.filter(p => p.update(dt));
+  // draw
+  ctx.clearRect(0,0,W,H);
+  for(const p of particles) p.draw(ctx);
+  requestAnimationFrame(loop);
+}
+
+/* ========= SPARKLES SVG (decorativo) ========= */
+const sparklesSVG = document.getElementById('sparkles');
+function placeSparkles(n = 22){
+  sparklesSVG.innerHTML = '';
+  const rect = document.getElementById('center').getBoundingClientRect();
+  const stageRect = document.getElementById('stage').getBoundingClientRect();
+  const cx = rect.left - stageRect.left + rect.width/2;
+  const cy = rect.top - stageRect.top  + rect.height/2;
+  for(let i=0;i<n;i++){
+    const cxOff = cx + (Math.random()*220 - 110);
+    const cyOff = cy + (Math.random()*140 - 70);
+    const r = 1 + Math.random()*3;
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', cxOff);
+    c.setAttribute('cy', cyOff);
+    c.setAttribute('r', r);
+    c.setAttribute('fill', 'white');
+    c.setAttribute('opacity', 0.9 - Math.random()*0.6);
+    sparklesSVG.appendChild(c);
+    // small flicker via CSS animation on SVG (using animate tag)
+    const anim = document.createElementNS('http://www.w3.org/2000/svg','animate');
+    anim.setAttribute('attributeName','opacity');
+    anim.setAttribute('values','0;0.9;0');
+    anim.setAttribute('dur', (1.6 + Math.random()*1.8)+'s');
+    anim.setAttribute('repeatCount','indefinite');
+    anim.setAttribute('begin', (Math.random()*1)+'s');
+    c.appendChild(anim);
+  }
+}
+
+/* ========= INTERACTIVIDAD: PARALLAX POR RATÓN/TOUCH ========= */
+const stage = document.getElementById('stage');
+let mouseX = 0, mouseY = 0;
+function onPointerMove(e){
+  const p = (e.touches && e.touches[0]) ? e.touches[0] : e;
+  const rect = stage.getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top + rect.height/2;
+  mouseX = (p.clientX - cx) / rect.width; // -0.5 .. 0.5
+  mouseY = (p.clientY - cy) / rect.height;
+}
+window.addEventListener('pointermove', onPointerMove);
+window.addEventListener('touchmove', onPointerMove, {passive:true});
+
+// apply parallax periodically
+function applyParallax(){
+  // layers move different distances and z translation
+  const bgEl = document.getElementById('layer-bg');
+  const midEl = document.getElementById('layer-mid');
+  const frontEl = document.getElementById('layer-front');
+  // subtle translate and rotate
+  bgEl.style.transform = `translate3d(${mouseX*10}px, ${mouseY*6}px, -120px) rotateY(${mouseX*3}deg)`;
+  midEl.style.transform = `translate3d(${mouseX*18}px, ${mouseY*10}px, -40px) rotateY(${mouseX*4}deg)`;
+  frontEl.style.transform = `translate3d(${mouseX*32}px, ${mouseY*18}px, 40px) rotateY(${mouseX*6}deg)`;
+  // center text tilt
+  const center = document.getElementById('center');
+  center.style.transform = `translate3d(-50%,-50%,40px) rotateY(${mouseX*6}deg) rotateX(${-mouseY*6}deg)`;
+  // gifts small parallax
+  const gifts = document.querySelectorAll('.gift');
+  gifts.forEach((g,idx)=>{
+    const depth = (idx % 3) * 10;
+    const rx = mouseX * (6 + depth);
+    const ry = -mouseY * (6 + depth);
+    g.style.transform = `translate3d(-50%,-50%,${10 + depth}px) rotateY(${rx}deg) rotateX(${ry}deg)`;
+  });
+  requestAnimationFrame(applyParallax);
+}
+
+/* ========= CONTROLES y EVENTOS ========= */
+document.getElementById('btnMore').addEventListener('click',()=>{
+  flowerCounts.bg += 4; flowerCounts.mid +=6; flowerCounts.front +=8;
+  placeFlowers();
+});
+document.getElementById('btnLess').addEventListener('click',()=>{
+  flowerCounts.bg = Math.max(6, flowerCounts.bg-4);
+  flowerCounts.mid = Math.max(8, flowerCounts.mid-6);
+  flowerCounts.front = Math.max(10, flowerCounts.front-8);
+  placeFlowers();
+});
+document.getElementById('btnToggleConfetti').addEventListener('click', (ev)=>{
+  confettiEnabled = !confettiEnabled;
+  ev.target.textContent = confettiEnabled ? 'Pausa Confeti' : 'Reanudar Confeti';
+});
+
+/* ========= INICIO: redimensionar, colocar elementos y arrancar loop ========= */
+function start(){
+  resizeCanvas();
+  placeFlowers();
+  placeGifts(8);
+  placeSparkles(26);
+  // initial confetti burst big
+  spawnConfettiBurst([W*0.2,W*0.8], 80);
+  spawnSparklesAroundCenter(28);
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+  requestAnimationFrame(applyParallax);
+}
+// reflow on load
+window.addEventListener('load', start);
+window.addEventListener('resize', () => {
+  resizeCanvas();
+  placeSparkles(26);
+});
+
+/* make accessible announcement */
+function announce(text){
+  let live = document.getElementById('announceLive');
+  if(!live){
+    live = document.createElement('div');
+    live.id = 'announceLive';
+    live.setAttribute('aria-live','polite');
+    live.style.position='absolute';
+    live.style.left='-9999px';
+    document.body.appendChild(live);
+  }
+  live.textContent = text;
+}
+announce('¡Felicidades Dulce Carrillo! Has alcanzado 500 mil seguidores en Instagram.');
+
+</script>
+</body>
+</html>
